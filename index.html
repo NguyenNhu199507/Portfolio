@@ -17,6 +17,7 @@
 </head>
 
 <body>
+    <div class="scroll-progress"></div>
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
@@ -60,7 +61,8 @@
             </div>
             <div class="hero-avatar" data-reveal>
                 <div>
-                    <img src="./assets/images/favicon (2).png" alt="Avatar" style="border-radius: 50%; width: 400px;height: 400px;" class="avatar-img" />
+                    <img src="./assets/images/favicon (2).png" alt="Avatar"
+                        style="border-radius: 50%; width: 400px;height: 400px;" class="avatar-img" />
                 </div>
                 <div class="hero-badge"><i class="fas fa-graduation-cap"></i> Đại học Duy Tân</div>
             </div>
@@ -70,38 +72,45 @@
         <section class="section" id="about">
             <p class="section-label">Về tôi</p>
             <h2 class="section-title">Hồ sơ cá nhân</h2>
-            <div class="about-content" data-reveal>
-                <div class="welcome-quote">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p>Chào mừng bạn đến với không gian nhỏ của mình! Là một sinh viên năm 3 ngành Quản trị Kinh doanh,
-                        mình luôn tin rằng sự kết hợp giữa tư duy chiến lược và tinh thần sáng tạo là chìa khóa để tạo
-                        nên giá trị khác biệt. Website này là nơi mình chia sẻ hành trình học tập và niềm đam mê với
-                        Marketing.</p>
+            <div class="about-grid" data-reveal>
+                <div class="about-photo">
+                    <img src="./assets/images/hero.png" alt="Profile Photo" />
                 </div>
-                <div class="about-meta">
-                    <div class="meta-item">
-                        <div class="label">Họ và tên</div>
-                        <div class="value">Nguyễn Thị Như Như</div>
+                <div class="about-content">
+                    <div class="welcome-quote">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p>Chào mừng bạn đến với không gian nhỏ của mình! Là một sinh viên năm 3 ngành Quản trị Kinh
+                            doanh,
+                            mình luôn tin rằng sự kết hợp giữa tư duy chiến lược và tinh thần sáng tạo là chìa khóa để
+                            tạo
+                            nên giá trị khác biệt. Website này là nơi mình chia sẻ hành trình học tập và niềm đam mê với
+                            Marketing.</p>
                     </div>
-                    <div class="meta-item">
-                        <div class="label">Ngày sinh</div>
-                        <div class="value">01/01/2005</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="label">Địa chỉ</div>
-                        <div class="value">31 Quang Trung, Đà Nẵng</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="label">Trường</div>
-                        <div class="value">Đại học Duy Tân</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="label">Ngành</div>
-                        <div class="value">QTKD PSU (2023 – 2027)</div>
-                    </div>
-                    <div class="meta-item">
-                        <div class="label">Ngoại ngữ</div>
-                        <div class="value">Tiếng Anh · Trung cấp</div>
+                    <div class="about-meta">
+                        <div class="meta-item">
+                            <div class="label">Họ và tên</div>
+                            <div class="value">Nguyễn Thị Như Như</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="label">Ngày sinh</div>
+                            <div class="value">01/01/2005</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="label">Địa chỉ</div>
+                            <div class="value">31 Quang Trung, Đà Nẵng</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="label">Trường</div>
+                            <div class="value">Đại học Duy Tân</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="label">Ngành</div>
+                            <div class="value">QTKD PSU (2023 – 2027)</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="label">Ngoại ngữ</div>
+                            <div class="value">Tiếng Anh · Trung cấp</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -417,6 +426,59 @@
             });
         }, { threshold: 0.3 });
         bars.forEach(b => barObserver.observe(b));
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const progress = document.querySelector('.scroll-progress');
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            const percentage = (window.scrollY / totalHeight) * 100;
+            progress.style.width = percentage + '%';
+        });
+
+        // Typing Effect
+        const subtitle = document.querySelector('.hero-text .subtitle');
+        if (subtitle) {
+            const originalText = subtitle.innerHTML;
+            subtitle.innerHTML = '';
+            let i = 0;
+            const typing = setInterval(() => {
+                if (i < originalText.length) {
+                    // Check if we're at a tag
+                    if (originalText[i] === '<') {
+                        const tagEnd = originalText.indexOf('>', i);
+                        subtitle.innerHTML += originalText.substring(i, tagEnd + 1);
+                        i = tagEnd + 1;
+                    } else {
+                        subtitle.innerHTML += originalText[i];
+                        i++;
+                    }
+                } else {
+                    clearInterval(typing);
+                }
+            }, 5);
+        }
+
+        // Card Tilt Effect
+        const cards = document.querySelectorAll('.contact-card, .skill-item, .tl-body, .meta-item');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                card.style.boxShadow = '0 15px 35px rgba(22, 74, 65, 0.15)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+                card.style.boxShadow = '';
+            });
+        });
     </script>
 </body>
 
